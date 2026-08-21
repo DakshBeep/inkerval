@@ -14,7 +14,7 @@
         method: 'POST',
         headers: {
           'apikey': KEY, 'Authorization': 'Bearer ' + KEY,
-          'Content-Type': 'application/json', 'Prefer': 'resolution=ignore-duplicates'
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({ email: email, source: location.pathname })
       }).then(function (r) {
