@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://inkerval.com/</loc><lastmod>2026-08-19</lastmod><priority>1.0</priority></url>
-  <url><loc>https://inkerval.com/privacy.html</loc><lastmod>2026-08-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://inkerval.com/</loc><lastmod>2026-08-20</lastmod><priority>1.0</priority></url>
+  <url><loc>https://inkerval.com/privacy.html</loc><lastmod>2026-08-20</lastmod><priority>0.3</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/exact-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/laplace-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/linear-first-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/modeling-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/nonhomog-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/ode-basics-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/oscillations-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/second-homog-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/separable-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/differential-equations/systems-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/axioms-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/bayes-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/clt-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/conditional-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/counting-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/covariance-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/distributions-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/expectation-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/gamma-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/independence-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/joint-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/lln-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://inkerval.com/probability/rv-practice-problems/</loc><lastmod>2026-08-20</lastmod><priority>0.8</priority></url>
 </urlset>
