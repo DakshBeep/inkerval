@@ -41,10 +41,53 @@ function ago(iso) {
   return dayFmt.format(then);
 }
 
+// The glance table says it in words, and counts whole days the way a person
+// does — by which calendar day it was, not by how many 24-hour blocks have
+// gone by. Something at 11pm last night is "yesterday", not "9h ago".
+function midnight(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+
+function seen(iso) {
+  if (!iso) return 'never';
+  const then = new Date(iso);
+  const days = Math.round((midnight(new Date()) - midnight(then)) / 86400000);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 30) return days + 'd ago';
+  return dayFmt.format(then);
+}
+
 function cell(v, cls) {
   const td = document.createElement('td');
   td.className = 'n' + (cls ? ' ' + cls : '') + (Number(v) === 0 ? ' zero' : '');
   td.textContent = (v === null || v === undefined || v === '') ? '–' : v;
+  return td;
+}
+
+// Three tiny counts, one colour each. All zero reads as one quiet dash rather
+// than three confident noughts.
+function mixCell(t) {
+  const td = document.createElement('td');
+  td.className = 'n';
+  const parts = [
+    ['r', Number(t.right_7d || 0), 'Solved'],
+    ['s', Number(t.shaky_7d || 0), 'Shaky'],
+    ['w', Number(t.wrong_7d || 0), 'Revisit']
+  ];
+  if (parts.every(p => p[1] === 0)) {
+    td.className = 'n zero';
+    td.textContent = '—';
+    return td;
+  }
+  const span = document.createElement('span');
+  span.className = 'mix';
+  for (const [k, v, title] of parts) {
+    const b = document.createElement('b');
+    b.className = k + (v === 0 ? ' off' : '');
+    b.textContent = v;
+    b.title = title;
+    span.appendChild(b);
+  }
+  td.appendChild(span);
   return td;
 }
 
@@ -53,14 +96,55 @@ function paint(d) {
   const p = d.people || {}, s = d.sittings || {}, a = d.attempts || {},
         v = d.verdicts || {}, w = d.warmups || {}, wl = d.waitlist || {},
         c = d.codes || {}, b = d.entitlements || {}, tc = d.trial_clock || {},
-        seeded = d.seeded || {};
+        seeded = d.seeded || {}, ret = d.retained || {};
 
+  const rows = d.testers || [];
+
+  // ---- the three numbers --------------------------------------------------
+  $('g-testers').textContent = num(p.active_7d);
+  $('g-testers-s').textContent = num(p.active_24h) + ' in the last day';
+
+  $('g-sessions').textContent = num(s.today);
+  $('g-sessions-s').textContent = num(s.week) + ' this week';
+
+  // Nobody has finished a first week yet -> no denominator, so no percentage.
+  // A confident 0% would be a lie and a confident 100% would be flattery.
+  const pct = ret.pct;
+  const noDenominator = (pct === null || pct === undefined);
+  $('g-still').textContent = noDenominator ? '—' : pct + '%';
+  $('g-still').classList.toggle('dim', noDenominator);
+  $('g-still-s').textContent = noDenominator
+    ? 'nobody is a week in yet'
+    : num(ret.still_active) + ' of ' + num(ret.week1_testers) + ' past their first week';
+
+  // ---- the one table ------------------------------------------------------
+  const tb = $('testers'); tb.textContent = '';
+  $('testers-empty').classList.toggle('hidden', rows.length > 0);
+  for (const t of rows) {
+    const tr = document.createElement('tr');
+
+    const who = document.createElement('td');
+    who.className = 'who' + (t.self_identified ? ' code' : '');
+    who.textContent = t.label || ('Tester #' + t.seq);
+    tr.appendChild(who);
+
+    const when = document.createElement('td');
+    when.className = 'when';
+    when.textContent = seen(t.last_seen);
+    tr.appendChild(when);
+
+    tr.appendChild(cell(t.sessions_7d));
+    tr.appendChild(mixCell(t));
+    tb.appendChild(tr);
+  }
+
+  // ---- everything below here lives inside "More" ---------------------------
   $('t-active').textContent = num(p.active_7d);
   $('t-active-s').textContent = num(p.active_24h) + ' in the last day';
 
   $('t-sit-today').textContent = num(s.today);
   $('t-sit-today-s').textContent = s.median_minutes_week
-    ? 'median ' + s.median_minutes_week + ' min' : ' ';
+    ? 'median ' + s.median_minutes_week + ' min' : ' ';
 
   $('t-sit-week').textContent = num(s.week);
   $('t-sit-week-s').textContent = num(s.total) + ' all time';
@@ -113,13 +197,18 @@ function paint(d) {
     (Number(seeded.people) === 1 ? ' person' : ' people');
   $('f-tz').textContent = d.timezone || TZ;
 
-  // testers
-  const tb = $('testers'); tb.textContent = '';
-  const rows = d.testers || [];
-  $('testers-empty').classList.toggle('hidden', rows.length > 0);
+  // The label footnote only needs saying while nobody has redeemed anything.
+  $('f-labels').classList.toggle('hidden', rows.some(t => t.self_identified));
+  $('f-still').classList.toggle('hidden', !noDenominator);
+
+  // the full tester table, all-time, as the first version had it
+  const fb = $('testers-full'); fb.textContent = '';
+  $('testers-full-empty').classList.toggle('hidden', rows.length > 0);
   for (const t of rows) {
     const tr = document.createElement('tr');
-    const id = document.createElement('td'); id.className = 'id'; id.textContent = t.handle;
+    const id = document.createElement('td');
+    id.className = 'id';
+    id.textContent = t.label || ('Tester #' + t.seq);
     tr.appendChild(id);
     tr.appendChild(cell(t.first_seen ? dayFmt.format(new Date(t.first_seen)) : '–'));
     tr.appendChild(cell(ago(t.last_seen)));
@@ -130,7 +219,7 @@ function paint(d) {
     tr.appendChild(cell(graded ? Math.round(100 * Number(t.right_count) / graded) + '%' : '–'));
     // trial_days_left is 14 on the first day, so the day number is 15 minus it.
     tr.appendChild(cell(t.within_trial_window ? 'day ' + (15 - Number(t.trial_days_left)) : 'over'));
-    tb.appendChild(tr);
+    fb.appendChild(tr);
   }
 
   // retention
@@ -174,7 +263,8 @@ function readMessage(err) {
   const msg = (err && (err.message || err.hint || '')) + '';
   if (/dash_overview|schema cache|PGRST202|does not exist|404/i.test(msg)) {
     trouble('The dashboard views are not in the database yet.',
-            'Apply supabase/migrations/20260826120000_dashboard_read_views.sql, then reload.');
+            'Apply supabase/migrations/20260826120000_dashboard_read_views.sql and ' +
+            '20260826170000_dash_tester_labels.sql, then reload.');
     return;
   }
   if (/not authorized|42501|permission denied|401|JWT/i.test(msg)) {
