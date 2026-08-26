@@ -18,7 +18,8 @@
   "operatingSystem": "iPadOS",
   "applicationCategory": "EducationalApplication",
   "description": "Handwritten math practice for iPad. Probability and differential equations problems with worked answers, scheduled by a memory model so what you learn stays learned.",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD",
+             "description": "Inkerval Full. $29 a month, everything included, after a 14-day free trial."},
   "publisher": {"@type": "Organization", "name": "Khanna's LLC"}
 }
 </script>
@@ -134,6 +135,24 @@
   .course .count { color: var(--blue); font-weight: 500; margin: 6px 0 12px; }
   .course p { color: var(--body); font-size: .99rem; }
 
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; align-items: start; }
+  @media (max-width: 780px) { .pricing { grid-template-columns: 1fr } }
+  .plan { background: var(--card); border: 1px solid var(--hairline); border-radius: 20px;
+          padding: 30px 32px; box-shadow: 0 22px 54px -34px rgba(22, 33, 58, .35); }
+  .plan h3 { font-weight: 600; font-size: 1.28rem; }
+  .plan .amount { color: var(--blue); font-weight: 500; font-size: 1.9rem;
+                  margin: 12px 0 2px; letter-spacing: -.01em; line-height: 1.1; }
+  .plan .amount span { font-size: 1.02rem; font-weight: 400; font-style: italic; color: var(--muted); }
+  .plan .trial { color: var(--body); font-size: .99rem; }
+  .plan ul { list-style: none; padding: 0; margin: 22px 0 0; }
+  .plan li { color: var(--body); font-size: .96rem; padding-left: 18px; position: relative; margin-top: 10px; }
+  .plan li::before { content: '·'; position: absolute; left: 5px; color: var(--blue); font-weight: 600; }
+  .aside p { color: var(--body); font-size: 1rem; }
+  .aside p + p { margin-top: 15px; }
+  .aside .small { color: var(--muted); font-style: italic; font-size: .93rem; }
+  .aside a { color: var(--blue); text-decoration: none; border-bottom: 1px solid rgba(44, 78, 135, .3); }
+  .aside a:hover { border-bottom-color: var(--blue); }
+
   .quiet { text-align: center; padding: 66px 0 96px; }
   .quiet p.big { font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 500; max-width: 26ch; margin: 0 auto; }
   .quiet p.small { color: var(--muted); margin-top: 14px; font-style: italic; }
@@ -151,6 +170,7 @@
     <div class="bar">
       <a class="wordmark" href="/">Inkerval</a>
       <nav>
+        <a href="#pricing">Pricing</a>
         <a href="privacy.html">Privacy</a>
         <a href="#support">Support</a>
       </nav>
@@ -218,7 +238,34 @@
       </div>
     </section>
 
-    <div class="quiet wrap">
+    <section class="wrap" id="pricing" style="padding-top: 0">
+      <p class="kicker">What it costs</p>
+      <h2>$29 a month. The first fourteen days are open.</h2>
+      <div class="pricing">
+        <div class="plan">
+          <h3>Inkerval Full</h3>
+          <p class="amount">$29 <span>a month</span></p>
+          <p class="trial">Fourteen days of everything first, free.</p>
+          <ul>
+            <li>Every course, every topic, all of it.</li>
+            <li>No free tier to outgrow, nothing extra to buy later.</li>
+            <li>Payment goes through the App Store. Cancel anytime in Settings.</li>
+            <li>Everything you've written stays yours either way.</li>
+          </ul>
+        </div>
+        <div class="aside">
+          <p>I'm building this on my own, and the subscription is the whole of what
+          keeps it going. One price, everything included — that felt more honest
+          than three tiers and a lock on the good half.</p>
+          <p>The trial is the real app, not a preview. Fourteen days is long enough
+          for the scheduling to actually come back around and show you what it does.</p>
+          <p class="small">Nothing to pay yet. The <a href="#waitlist">waitlist</a> is the only
+          door open right now, and it's free.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="quiet wrap" id="waitlist">
       <p class="big">No ads. No trackers.</p>
       <p class="small">Your work is yours. Your progress is real.</p>
       <div class="waitlist">

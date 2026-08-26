@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Inkerval — beta</title>
+<style>
+  @font-face { font-family: 'Greed'; src: url('../fonts/GreedStandard-Regular.woff2') format('woff2');
+               font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Greed'; src: url('../fonts/GreedStandard-RegularItalic.woff2') format('woff2');
+               font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Greed'; src: url('../fonts/GreedStandard-Medium.woff2') format('woff2');
+               font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Greed'; src: url('../fonts/GreedStandard-SemiBold.woff2') format('woff2');
+               font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Greed Wide'; src: url('../fonts/GreedWide-SemiBold.woff2') format('woff2');
+               font-weight: 600; font-style: normal; font-display: swap; }
+
+  :root {
+    --paper: #FBF9F4;
+    --ink: #16213A;
+    --blue: #2C4E87;
+    --blue-deep: #223E6C;
+    --muted: #6A7280;
+    --body: #414B5E;
+    --card: #FFFFFF;
+    --hairline: rgba(22, 33, 58, .1);
+    --right: #2C4E87;
+    --shaky: #9A8348;
+    --wrong: #94514B;
+    --num: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background:
+      radial-gradient(900px 480px at 78% -160px, rgba(44, 78, 135, .06), transparent 68%),
+      var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.6 'Greed', Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 64px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  header { padding: 26px 0 0; }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+  .wordmark { font-family: 'Greed Wide', 'Greed', Georgia, serif; font-weight: 600; font-size: 1.2rem; }
+  .wordmark span { font-family: 'Greed', Georgia, serif; font-weight: 400; font-style: italic;
+                   color: var(--muted); font-size: .95rem; margin-left: 10px; }
+  .status { font-size: .86rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--blue); opacity: .55;
+         transition: opacity .3s ease; }
+  .dot.busy { opacity: 1; animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25 } }
+  @media (prefers-reduced-motion: reduce) { .dot.busy { animation: none } }
+
+  /* ---- the key gate ---- */
+  .gate { max-width: 420px; margin: 22vh auto 0; text-align: left; }
+  .gate h1 { font-family: 'Greed Wide', 'Greed', Georgia, serif; font-weight: 600; font-size: 1.5rem; }
+  .gate p { color: var(--body); margin-top: 12px; font-size: .98rem; }
+  .gate form { display: flex; gap: 10px; margin-top: 24px; }
+  .gate input {
+    flex: 1; font: inherit; font-family: var(--num); font-size: .92rem; color: var(--ink);
+    background: var(--card); border: 1px solid var(--hairline); border-radius: 999px;
+    padding: 12px 20px; outline: none; min-width: 0;
+    box-shadow: 0 2px 10px rgba(22, 33, 58, .04) inset;
+  }
+  .gate input:focus { border-color: rgba(44, 78, 135, .5); }
+  .gate button {
+    font: inherit; font-weight: 500; font-size: .95rem; color: #fff; background: var(--blue);
+    border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer;
+    box-shadow: 0 10px 24px -12px rgba(44, 78, 135, .55);
+  }
+  .gate button:hover { background: var(--blue-deep); }
+  .gate .say { margin-top: 14px; font-size: .9rem; color: var(--muted); font-style: italic; min-height: 1.4em; }
+
+  /* ---- tiles ---- */
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+           margin-top: 30px; background: var(--hairline);
+           border: 1px solid var(--hairline); border-radius: 16px; overflow: hidden; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(3, 1fr) } }
+  @media (max-width: 520px) { .tiles { grid-template-columns: repeat(2, 1fr) } }
+  .tile { background: var(--card); padding: 18px 18px 16px; }
+  .tile .k { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+             color: var(--muted); font-weight: 500; }
+  .tile .v { font-family: var(--num); font-variant-numeric: tabular-nums;
+             font-size: 1.75rem; line-height: 1.15; margin-top: 8px; letter-spacing: -.02em; }
+  .tile .s { font-size: .82rem; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .tile.dim .v { color: var(--muted); opacity: .55; }
+
+  /* ---- verdict bar ---- */
+  .split { margin-top: 26px; border: 1px solid var(--hairline); border-radius: 16px;
+           background: var(--card); padding: 18px 20px; }
+  .split .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .split .k { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+              color: var(--muted); font-weight: 500; }
+  .split .tot { font-family: var(--num); font-variant-numeric: tabular-nums;
+                font-size: .86rem; color: var(--muted); }
+  .vbar { display: flex; height: 8px; border-radius: 999px; overflow: hidden;
+          margin-top: 14px; background: rgba(22, 33, 58, .05); }
+  .vbar i { display: block; height: 100%; transition: width .4s ease; }
+  .vbar .r { background: var(--right) } .vbar .s { background: var(--shaky) } .vbar .w { background: var(--wrong) }
+  .legend { display: flex; gap: 22px; margin-top: 12px; flex-wrap: wrap; }
+  .legend div { font-size: .86rem; color: var(--body); display: flex; align-items: center; gap: 7px; }
+  .legend em { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+  .legend b { font-family: var(--num); font-variant-numeric: tabular-nums; font-weight: 500; }
+
+  /* ---- tables ---- */
+  h2 { font-family: 'Greed Wide', 'Greed', Georgia, serif; font-weight: 600;
+       font-size: .95rem; margin: 34px 0 0; }
+  h2 + .hint { font-size: .84rem; color: var(--muted); font-style: italic; margin-top: 4px; }
+  .panel { margin-top: 14px; border: 1px solid var(--hairline); border-radius: 16px;
+           background: var(--card); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: 10px 16px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+             color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--hairline); }
+  tbody tr + tr td { border-top: 1px solid rgba(22, 33, 58, .05); }
+  td.n, th.n { font-family: var(--num); font-variant-numeric: tabular-nums; }
+  td.id { font-family: var(--num); color: var(--blue); }
+  td.zero { color: var(--muted); opacity: .45; }
+  .empty { padding: 22px 16px; color: var(--muted); font-style: italic; font-size: .92rem; }
+
+  footer { margin-top: 40px; border-top: 1px solid var(--hairline); padding-top: 18px;
+           font-size: .84rem; color: var(--muted); }
+  footer ul { margin: 0; padding-left: 18px; }
+  footer li { margin-top: 5px; }
+
+  .say-loud { margin-top: 26px; border: 1px solid rgba(148, 81, 75, .3);
+              background: rgba(148, 81, 75, .04); border-radius: 14px; padding: 16px 20px;
+              color: var(--body); font-size: .94rem; }
+  .say-loud b { font-weight: 600; color: var(--ink); }
+  .say-loud code { font-family: var(--num); font-size: .84rem; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- The key gate. Shown until the URL fragment carries a token. -->
+<div class="wrap gate" id="gate">
+  <h1>Inkerval, quietly</h1>
+  <p>This page needs its key. Paste it and it stays in the address bar,
+     after the <span style="font-family:var(--num)">#</span> — it never travels as part of a URL.</p>
+  <form id="gate-form">
+    <input id="gate-input" type="password" autocomplete="off" spellcheck="false"
+           placeholder="key" aria-label="Dashboard key">
+    <button type="submit">Open</button>
+  </form>
+  <p class="say" id="gate-say"></p>
+</div>
+
+<div id="app" class="hidden">
+  <header class="wrap">
+    <div class="bar">
+      <div class="wordmark">Inkerval <span>beta</span></div>
+      <div class="status"><span class="dot" id="dot"></span><span id="stamp">reading…</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="trouble" class="say-loud hidden"></div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Active · 7d</div><div class="v n" id="t-active">–</div><div class="s" id="t-active-s">&nbsp;</div></div>
+      <div class="tile"><div class="k">Sittings today</div><div class="v n" id="t-sit-today">–</div><div class="s" id="t-sit-today-s">&nbsp;</div></div>
+      <div class="tile"><div class="k">Sittings · week</div><div class="v n" id="t-sit-week">–</div><div class="s" id="t-sit-week-s">&nbsp;</div></div>
+      <div class="tile"><div class="k">Problems · week</div><div class="v n" id="t-att-week">–</div><div class="s" id="t-att-week-s">&nbsp;</div></div>
+      <div class="tile"><div class="k" id="t-theory-k">Theory read · week</div><div class="v n" id="t-theory">–</div><div class="s" id="t-theory-s">&nbsp;</div></div>
+      <div class="tile"><div class="k">Waitlist</div><div class="v n" id="t-wait">–</div><div class="s" id="t-wait-s">&nbsp;</div></div>
+    </div>
+
+    <div class="split">
+      <div class="head">
+        <div class="k">How the week went</div>
+        <div class="tot" id="v-total">&nbsp;</div>
+      </div>
+      <div class="vbar">
+        <i class="r" id="v-r" style="width:0"></i>
+        <i class="s" id="v-s" style="width:0"></i>
+        <i class="w" id="v-w" style="width:0"></i>
+      </div>
+      <div class="legend">
+        <div><em style="background:var(--right)"></em>Solved <b id="l-r">–</b></div>
+        <div><em style="background:var(--shaky)"></em>Shaky <b id="l-s">–</b></div>
+        <div><em style="background:var(--wrong)"></em>Revisit <b id="l-w">–</b></div>
+        <div style="color:var(--muted)">All time <b id="l-all">–</b></div>
+      </div>
+    </div>
+
+    <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tile"><div class="k">In trial</div><div class="v n" id="t-trial">–</div><div class="s" id="t-trial-s">&nbsp;</div></div>
+      <div class="tile"><div class="k">Trial over</div><div class="v n" id="t-trial-out">–</div><div class="s">past day 14</div></div>
+      <div class="tile" id="t-codes-tile"><div class="k">Codes redeemed</div><div class="v n" id="t-codes">–</div><div class="s" id="t-codes-s">&nbsp;</div></div>
+      <div class="tile" id="t-ent-tile"><div class="k">Full access</div><div class="v n" id="t-ent">–</div><div class="s" id="t-ent-s">&nbsp;</div></div>
+    </div>
+
+    <h2>Who has been in</h2>
+    <p class="hint">A sitting is a run of work with no gap longer than half an hour.</p>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Tester</th><th class="n">First seen</th><th class="n">Last seen</th>
+            <th class="n">Days</th><th class="n">Sittings</th><th class="n">Problems</th>
+            <th class="n">Solved</th><th class="n">Trial</th>
+          </tr>
+        </thead>
+        <tbody id="testers"></tbody>
+      </table>
+      <div class="empty hidden" id="testers-empty">Nobody has synced anything yet.</div>
+    </div>
+
+    <h2>Who came back</h2>
+    <p class="hint">Cohort is the week a tester's first event landed. Week 0 is always everyone.</p>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Cohort week</th><th class="n">Testers</th>
+            <th class="n">W0</th><th class="n">W1</th><th class="n">W2</th>
+            <th class="n">W3</th><th class="n">W4</th><th class="n">W5</th>
+          </tr>
+        </thead>
+        <tbody id="retention"></tbody>
+      </table>
+      <div class="empty hidden" id="retention-empty">Not enough weeks yet.</div>
+    </div>
+
+    <footer class="wrap" style="padding-left:0;padding-right:0;max-width:none">
+      <ul>
+        <li id="f-warmups">No telemetry has arrived yet, so theory cards read stands in for warm-ups served.</li>
+        <li id="f-codes">No redemption codes exist yet — this reads zero until one is seeded.</li>
+        <li id="f-ent">Nobody holds an entitlement yet.</li>
+        <li id="f-trial">Nobody has started a trial on the server yet, so the clock above counts from first activity instead.</li>
+        <li>Seeded topics — "I've studied this before" — <span id="f-seeded">–</span>.</li>
+        <li>Refreshes every 30 seconds. Times are shown in <span id="f-tz">—</span>.</li>
+      </ul>
+    </footer>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
