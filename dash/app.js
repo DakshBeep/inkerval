@@ -91,12 +91,35 @@ function mixCell(t) {
   return td;
 }
 
+// An address is shown for a tester whose iPad is still sending telemetry with
+// an account attached — which the app only does under the consent screen that
+// says so, and only while signed in. Everyone else keeps their label. The note
+// says which of those it is looking at, rather than leaving a blank column to
+// be read as a bug.
+function emailNote(em, rows) {
+  const linked = Number(em.linked || 0);
+  const devices = Number(em.devices_reporting || 0);
+  const shown = rows.filter(t => t.email).length;
+  if (linked > 0) {
+    return 'Addresses come from the testers who agreed to the consent screen that mentions ' +
+           'email and are still signed in — ' + shown + ' of ' + rows.length +
+           ' here. The rest keep their label, and that is their answer, not a gap.';
+  }
+  if (devices === 0) {
+    return 'No addresses yet: no telemetry has reached the server from anyone, ' +
+           'so every tester here reads as a label.';
+  }
+  return 'No addresses yet: ' + devices + (devices === 1 ? ' iPad is' : ' iPads are') +
+         ' sending telemetry, all of it signed out. An address appears once somebody ' +
+         'agrees to the consent screen that mentions email while signed in.';
+}
+
 // ---- paint ----------------------------------------------------------------
 function paint(d) {
   const p = d.people || {}, s = d.sittings || {}, a = d.attempts || {},
         v = d.verdicts || {}, w = d.warmups || {}, wl = d.waitlist || {},
         c = d.codes || {}, b = d.entitlements || {}, tc = d.trial_clock || {},
-        seeded = d.seeded || {}, ret = d.retained || {};
+        seeded = d.seeded || {}, ret = d.retained || {}, em = d.emails || {};
 
   const rows = d.testers || [];
 
@@ -125,7 +148,20 @@ function paint(d) {
 
     const who = document.createElement('td');
     who.className = 'who' + (t.self_identified ? ' code' : '');
-    who.textContent = t.label || ('Tester #' + t.seq);
+    const name = document.createElement('span');
+    name.textContent = t.label || ('Tester #' + t.seq);
+    who.appendChild(name);
+    // Only the testers who agreed to the consent screen that mentions email,
+    // and are still sending under it, have one. Everyone else gets nothing
+    // here — no placeholder, because a missing address is not a missing
+    // number, it is somebody who did not agree to that.
+    if (t.email) {
+      const addr = document.createElement('span');
+      addr.className = 'addr';
+      addr.textContent = t.email;
+      addr.title = t.email;
+      who.appendChild(addr);
+    }
     tr.appendChild(who);
 
     const when = document.createElement('td');
@@ -196,6 +232,14 @@ function paint(d) {
   $('f-seeded').textContent = num(seeded.total) + ' from ' + num(seeded.people) +
     (Number(seeded.people) === 1 ? ' person' : ' people');
   $('f-tz').textContent = d.timezone || TZ;
+
+  // Why there is, or is not, an address under a name. Said in the footer so the
+  // column never reads as broken — an empty one is a fact about consent, not a
+  // gap in the data.
+  // No `emails` block at all means an older dash_overview is answering. Say
+  // nothing rather than something confident and wrong about consent.
+  $('f-emails').classList.toggle('hidden', !d.emails);
+  if (d.emails) $('f-emails').textContent = emailNote(em, rows);
 
   // The label footnote only needs saying while nobody has redeemed anything.
   $('f-labels').classList.toggle('hidden', rows.some(t => t.self_identified));

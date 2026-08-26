@@ -109,6 +109,12 @@
   td.zero { color: var(--muted); opacity: .45; }
   td.who { font-family: var(--num); font-size: .88rem; color: var(--body); }
   td.who.code { color: var(--blue); font-weight: 500; }
+  /* The address, when there is one, sits under the label — quieter, smaller,
+     and never widening the column: a long one truncates and keeps its full
+     self in the tooltip. Nothing is drawn at all when there is no address. */
+  td.who .addr { display: block; margin-top: 3px; font-size: .8rem; font-weight: 400;
+                 color: var(--muted); max-width: 30ch; overflow: hidden;
+                 text-overflow: ellipsis; }
   td.when { text-align: left; color: var(--body); }
   .empty { padding: 26px 22px; color: var(--muted); font-style: italic; font-size: .94rem; }
   .caption { font-size: .84rem; color: var(--muted); font-style: italic; margin-top: 10px; }
@@ -329,6 +335,7 @@
 
         <footer>
           <ul>
+            <li id="f-emails">Nobody is signed in under the current consent screen yet, so no addresses show.</li>
             <li id="f-labels">Testers are named by the code they redeemed. Nobody has redeemed one yet, so everyone reads as Tester #n, numbered by who arrived first.</li>
             <li id="f-warmups">No telemetry has arrived yet, so theory cards read stands in for warm-ups served.</li>
             <li id="f-codes">No redemption codes exist yet — this reads zero until one is seeded.</li>
