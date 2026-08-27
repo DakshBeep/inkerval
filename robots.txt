@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /dash/
+Disallow: /generator/
 
 Sitemap: https://inkerval.com/sitemap.xml

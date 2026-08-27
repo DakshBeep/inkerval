@@ -4,20 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkerval | Handwritten Math Practice for iPad</title>
-<meta name="description" content="Solve probability and differential equations practice problems in your own handwriting. Inkerval schedules what you practice next, so what you learn stays learned. For iPad and Apple Pencil.">
+<meta name="description" content="Handwritten math practice for iPad and Apple Pencil. You solve by hand; Inkerval remembers what you know and schedules what comes next. $29 a month after a 14-day free trial. Join the waitlist.">
 <link rel="canonical" href="https://inkerval.com/">
 <meta property="og:title" content="Inkerval | Handwritten Math Practice for iPad">
-<meta property="og:description" content="It remembers. You do the math. Handwritten practice with spacing tuned for university math.">
+<meta property="og:description" content="It remembers. You do the math. Handwritten math practice for iPad and Apple Pencil — $29 a month after a 14-day free trial.">
 <meta property="og:url" content="https://inkerval.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkerval">
+<meta property="og:image" content="https://inkerval.com/assets/map.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Inkerval",
+  "url": "https://inkerval.com/",
   "operatingSystem": "iPadOS",
   "applicationCategory": "EducationalApplication",
-  "description": "Handwritten math practice for iPad. Probability and differential equations problems with worked answers, scheduled by a memory model so what you learn stays learned.",
+  "description": "Handwritten math practice for iPad and Apple Pencil. You solve probability and differential equations problems by hand; Inkerval remembers what you know and schedules what comes next.",
   "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD",
              "description": "Inkerval Full. $29 a month, everything included, after a 14-day free trial."},
   "publisher": {"@type": "Organization", "name": "Khanna's LLC"}
@@ -221,17 +225,17 @@
 
     <section class="wrap" style="padding-top: 0">
       <p class="kicker">What's inside</p>
-      <h2>Two courses at launch. Every problem verified.</h2>
+      <h2>Two courses at launch. Written to be solved by hand.</h2>
       <div class="courses">
         <div class="course">
           <h3>Probability I</h3>
-          <p class="count">13 topics · 400+ problems</p>
+          <p class="count">13 topics · hundreds of problems</p>
           <p>Counting to the central limit theorem: conditional probability, Bayes, random variables,
           named distributions, joint distributions, inequalities and the LLN.</p>
         </div>
         <div class="course">
           <h3>Differential Equations</h3>
-          <p class="count">10 topics · 300+ problems</p>
+          <p class="count">10 topics · hundreds of problems</p>
           <p>First order to systems: separable, exact, linear, oscillations, Laplace transforms,
           with modeling problems that start from words, not formulas.</p>
         </div>
@@ -249,14 +253,13 @@
           <ul>
             <li>Every course, every topic, all of it.</li>
             <li>No free tier to outgrow, nothing extra to buy later.</li>
-            <li>Payment goes through the App Store. Cancel anytime in Settings.</li>
+            <li>Billed through the App Store. Cancel anytime.</li>
             <li>Everything you've written stays yours either way.</li>
           </ul>
         </div>
         <div class="aside">
-          <p>I'm building this on my own, and the subscription is the whole of what
-          keeps it going. One price, everything included — that felt more honest
-          than three tiers and a lock on the good half.</p>
+          <p>One price, everything included. That felt more honest than three
+          tiers and a lock on the good half.</p>
           <p>The trial is the real app, not a preview. Fourteen days is long enough
           for the scheduling to actually come back around and show you what it does.</p>
           <p class="small">Nothing to pay yet. The <a href="#waitlist">waitlist</a> is the only
@@ -286,6 +289,11 @@
           <a href="mailto:daksh@khannasllc.com">daksh@khannasllc.com</a>
         </div>
         <div>
+          <strong style="color: var(--ink)">Practice problems</strong><br>
+          <a href="/probability/">Probability</a> ·
+          <a href="/differential-equations/">Differential Equations</a>
+        </div>
+        <div>
           <a href="privacy.html">Privacy policy</a>
         </div>
       </div>
@@ -293,42 +301,6 @@
     </div>
   </footer>
 
-<script>
-(function () {
-  var API = 'https://hezwfdaiwhuhdubovloz.supabase.co/rest/v1/waitlist';
-  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlendmZGFpd2h1aGR1Ym92bG96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5MTYxNjcsImV4cCI6MjEwMjQ5MjE2N30.touAQLuZ0-l39kv3vSqOhH0fTZPRMWxaMGnQmzS_R-k';
-  document.querySelectorAll('[data-waitlist]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var input = form.querySelector('input[name=email]');
-      var button = form.querySelector('button');
-      var note = form.parentElement.querySelector('.note');
-      var email = input.value.trim().toLowerCase();
-      if (!email) return;
-      button.disabled = true;
-      fetch(API, {
-        method: 'POST',
-        headers: {
-          'apikey': KEY,
-          'Authorization': 'Bearer ' + KEY,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ email: email, source: 'landing' })
-      }).then(function (r) {
-        if (r.ok || r.status === 409) {
-          form.style.display = 'none';
-          if (note) { note.textContent = "You're on the list. We'll be in touch."; note.className = 'note ok'; }
-        } else {
-          button.disabled = false;
-          if (note) { note.textContent = 'That did not go through. Mind trying once more?'; }
-        }
-      }).catch(function () {
-        button.disabled = false;
-        if (note) { note.textContent = 'That did not go through. Mind trying once more?'; }
-      });
-    });
-  });
-})();
-</script>
+<script src="assets/waitlist.js?v=3" defer></script>
 </body>
 </html>
